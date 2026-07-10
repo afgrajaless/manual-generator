@@ -38,6 +38,10 @@ export async function parseWorkbook(path) {
   await wb.xlsx.readFile(path);
 
   const sitioRow = readSheetRows(wb.getWorksheet(SHEETS.SITIO))[0] || {};
+  // Modo del manual: 'web' (app de escritorio: capturas anchas con marco de
+  // navegador) o 'app' (app móvil: marco de teléfono). Por defecto 'app'.
+  const modo = sitioRow.modo === 'web' ? 'web' : 'app';
+  const anchoPorModo = modo === 'web' ? 1280 : 640;
   const site = {
     tituloSitio: sitioRow.tituloSitio || '',
     anio: sitioRow.anio || '',
@@ -49,7 +53,9 @@ export async function parseWorkbook(path) {
     logoArchivo: sitioRow.logoArchivo || 'logo.png',
     logoAlt: sitioRow.logoAlt || '',
     logoTexto: sitioRow.logoTexto || '',
-    capturaMaxAncho: Number(sitioRow.capturaMaxAncho) || 640,
+    modo,
+    // capturaMaxAncho explícito gana; si no, se deriva del modo.
+    capturaMaxAncho: Number(sitioRow.capturaMaxAncho) || anchoPorModo,
     descarga: [],
   };
 

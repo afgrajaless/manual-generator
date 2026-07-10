@@ -48,3 +48,11 @@ test('renderManualPage usa la marca de site en el sidebar y el topbar', () => {
   assert.match(html, /<b>Portal de Prácticas UTP<\/b><span>Manual · UTP<\/span>/);
   assert.match(html, /<div class="logo">PP<\/div>/);
 });
+
+test('renderManualPage pone la clase de modo en el body', () => {
+  const manualVacio = { id: 'x', emoji: '', nombreCorto: 'X', kicker: '', titulo: 'T', subtitulo: '', descripcion: '', sections: [] };
+  const web = renderManualPage(manualVacio, null, { modo: 'web' });
+  assert.match(web, /<body class="modo-web">/);
+  const app = renderManualPage(manualVacio, null, { modo: 'app' });
+  assert.match(app, /<body class="modo-app">/);
+});

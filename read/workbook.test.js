@@ -127,3 +127,42 @@ test('parseWorkbook usa 640 por defecto si capturaMaxAncho viene vacío', async 
   const { site } = await parseWorkbook(tmp);
   assert.equal(site.capturaMaxAncho, 640);
 });
+
+test('parseWorkbook usa modo "app" por defecto con ancho 640', async () => {
+  const wb = new ExcelJS.Workbook();
+  const sitio = wb.addWorksheet('Sitio');
+  sitio.addRow(['tituloSitio']);
+  sitio.addRow(['Portal X']);
+  wb.addWorksheet('Manual').addRow(['id']);
+  const tmp = join(tmpdir(), `mk-${process.pid}-modo-def.xlsx`);
+  await wb.xlsx.writeFile(tmp);
+  const { site } = await parseWorkbook(tmp);
+  assert.equal(site.modo, 'app');
+  assert.equal(site.capturaMaxAncho, 640);
+});
+
+test('parseWorkbook con modo "web" deriva ancho 1280', async () => {
+  const wb = new ExcelJS.Workbook();
+  const sitio = wb.addWorksheet('Sitio');
+  sitio.addRow(['tituloSitio', 'modo']);
+  sitio.addRow(['Portal X', 'web']);
+  wb.addWorksheet('Manual').addRow(['id']);
+  const tmp = join(tmpdir(), `mk-${process.pid}-modo-web.xlsx`);
+  await wb.xlsx.writeFile(tmp);
+  const { site } = await parseWorkbook(tmp);
+  assert.equal(site.modo, 'web');
+  assert.equal(site.capturaMaxAncho, 1280);
+});
+
+test('capturaMaxAncho explícito gana sobre el default del modo', async () => {
+  const wb = new ExcelJS.Workbook();
+  const sitio = wb.addWorksheet('Sitio');
+  sitio.addRow(['tituloSitio', 'modo', 'capturaMaxAncho']);
+  sitio.addRow(['Portal X', 'web', '900']);
+  wb.addWorksheet('Manual').addRow(['id']);
+  const tmp = join(tmpdir(), `mk-${process.pid}-modo-ovr.xlsx`);
+  await wb.xlsx.writeFile(tmp);
+  const { site } = await parseWorkbook(tmp);
+  assert.equal(site.modo, 'web');
+  assert.equal(site.capturaMaxAncho, 900);
+});

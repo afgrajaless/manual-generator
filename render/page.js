@@ -43,7 +43,7 @@ export function renderManualPage(manual, otherManual, site) {
 <title>${escapeHtml(manual.titulo)}</title>
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="modo-${escapeHtml(site.modo)}">
 <div class="layout">
   <aside class="sidebar">
     <div class="brand">

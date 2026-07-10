@@ -36,7 +36,7 @@ export function renderIndex(site, manuals) {
 <title>${escapeHtml(site.tituloSitio)} · Manual de Usuario</title>
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="modo-${escapeHtml(site.modo)}">
   <header class="cover" id="top">
     <div class="inner">
       <span class="kicker">Manual de Usuario</span>

@@ -14,8 +14,8 @@ export async function writeWorkbook(data, path) {
   const wb = new ExcelJS.Workbook();
 
   const sitio = wb.addWorksheet(SHEETS.SITIO);
-  sitio.addRow(['tituloSitio', 'anio', 'version', 'subtituloPortada', 'textoPortada', 'marcaNombre', 'marcaSub', 'logoArchivo', 'logoAlt', 'logoTexto', 'capturaMaxAncho']);
-  sitio.addRow([data.site.tituloSitio, data.site.anio, data.site.version, data.site.subtituloPortada, data.site.textoPortada, data.site.marcaNombre || '', data.site.marcaSub || '', data.site.logoArchivo || '', data.site.logoAlt || '', data.site.logoTexto || '', data.site.capturaMaxAncho || '']);
+  sitio.addRow(['tituloSitio', 'anio', 'version', 'subtituloPortada', 'textoPortada', 'marcaNombre', 'marcaSub', 'logoArchivo', 'logoAlt', 'logoTexto', 'modo', 'capturaMaxAncho']);
+  sitio.addRow([data.site.tituloSitio, data.site.anio, data.site.version, data.site.subtituloPortada, data.site.textoPortada, data.site.marcaNombre || '', data.site.marcaSub || '', data.site.logoArchivo || '', data.site.logoAlt || '', data.site.logoTexto || '', data.site.modo || '', data.site.capturaMaxAncho || '']);
 
   const manual = wb.addWorksheet(SHEETS.MANUAL);
   manual.addRow(['id', 'orden', 'emoji', 'nombreCorto', 'kicker', 'titulo', 'subtitulo', 'descripcion', 'cardDescripcion', 'cardBullets', 'cardTitulo']);
