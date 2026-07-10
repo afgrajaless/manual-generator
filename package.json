@@ -1,0 +1,17 @@
+{
+  "name": "manual-generator",
+  "version": "1.0.0",
+  "description": "Generador de manuales de usuario web (HTML estático) a partir de un libro Excel.",
+  "type": "module",
+  "bin": {
+    "manual-build": "./build.js",
+    "manual-seed": "./seed.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "sharp": "^0.33.5"
+  }
+}
